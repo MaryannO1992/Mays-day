@@ -1,0 +1,7 @@
+# Personal entries: never commit these
+mays-day-my-data*.json
+mays-day-backup-*.json
+
+.env
+.DS_Store
+.netlify/
