@@ -4,7 +4,7 @@ A personal daily dashboard and organiser. It installs on a phone like an app, wo
 
 ## What it does
 
-Brain dump with images, upcoming events (with Apple Calendar import), study plan, books, self-care bookings, hair diary, little one's events, birthday gifts, budget, wishlist, check-ins, reminders, gym log, shopping and meals, and a faith journal.
+A morning brief with today's weather, brain dump with images, upcoming events (with Apple Calendar import), study plan, books, self-care bookings, hair diary, little one's events, birthday gifts, budget, wishlist, check-ins, reminders, gym log, shopping and meals, a faith journal, and small wins month by month.
 
 ## How it works
 
@@ -12,6 +12,7 @@ Brain dump with images, upcoming events (with Apple Calendar import), study plan
 - Entries are saved on the device in IndexedDB, so the app works offline
 - Supabase (Postgres and Auth) syncs signed-in devices. The newest edit to an item wins
 - Row level security means each account can only read and change its own rows
+- Weather comes from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, free for non-commercial use, no key). The chosen town is saved as an entry, never in this code
 - A service worker (`public/sw.js`) lets the app open offline
 
 ## Run it locally

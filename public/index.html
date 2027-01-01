@@ -74,14 +74,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </div>
 <form id="qa" aria-label="Quick add">
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<select class="in" id="qaType" aria-label="What to add" style="flex:1 1 150px"><option value="rem">Reminder</option><option value="shop">Shopping item</option><option value="person">Check in with</option><option value="kid">Little one event</option><option value="wish">Wishlist</option></select>
+<select class="in" id="qaType" aria-label="What to add" style="flex:1 1 150px"><option value="rem">Reminder</option><option value="win">Small win</option><option value="shop">Shopping item</option><option value="person">Check in with</option><option value="kid">Little one event</option><option value="wish">Wishlist</option></select>
 <input class="in" id="qaText" placeholder="What is it?" aria-label="Text" required style="flex:3 1 220px">
 <input class="in" id="qaDate" type="date" aria-label="Date (optional)" style="flex:1 1 150px">
 <button class="btn dk">Add</button>
 </div>
 </form>
 <nav class="nav" aria-label="Sections">
-<a href="#braindump">Brain dump</a><a href="#coming">Coming up</a><a href="#study">Study plan</a><a href="#books">Current books</a><a href="#selfcare">Self-care</a><a href="#hair">4C hair</a><a href="#toddler">Little one</a><a href="#gifts">Birthday gifts</a><a href="#money">Money</a><a href="#wishlist">Things to get me</a><a href="#people">Check in with</a><a href="#reminders">Reminders</a><a href="#gym">Gym</a><a href="#food">Shopping and meals</a><a href="#faith">Faith</a><a href="#backup">Sync</a>
+<a href="#brief">Morning brief</a><a href="#braindump">Brain dump</a><a href="#coming">Coming up</a><a href="#study">Study plan</a><a href="#books">Current books</a><a href="#selfcare">Self-care</a><a href="#hair">4C hair</a><a href="#toddler">Little one</a><a href="#gifts">Birthday gifts</a><a href="#money">Money</a><a href="#wishlist">Things to get me</a><a href="#people">Check in with</a><a href="#reminders">Reminders</a><a href="#gym">Gym</a><a href="#food">Shopping and meals</a><a href="#faith">Faith</a><a href="#wins">Small wins</a><a href="#backup">Sync</a>
 </nav>
 <p class="status" id="status" role="status">Loading your dashboard…</p>
 </header>
@@ -136,8 +136,30 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);p
 #view{border:0;padding:0;background:none;max-width:96vw;max-height:92vh}#view::backdrop{background:rgba(28,21,17,.85)}#view img{display:block;max-width:96vw;max-height:88vh;border-radius:12px}
 .thumbs button{padding:0;border:0;background:none;cursor:pointer}
 [hidden]{display:none!important}
+.briefgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.wx{background:var(--soft);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.wxnow{display:flex;align-items:center;gap:14px}.wxnow .ic{width:46px;height:46px;stroke-width:1.3}
+.wxnow b{font:600 36px/1 'Playfair Display',Georgia,serif}
+.wxday{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}
+.wxday div{background:var(--card);border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wxday b{font-size:16px}
+.tag{flex:0 0 84px;font-size:13px;font-weight:700;color:var(--mute)}
 </style>
 <main>
+<section class="card" id="brief" aria-labelledby="h-brief">
+<h2 id="h-brief"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 5v4M4.500 10.500l2 2M19.500 10.500l-2 2M8 21.500h8"/></svg>Morning brief</h2>
+<div class="briefgrid">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div id="wxBox" class="wx" aria-live="polite"></div>
+<details id="wxSet"><summary id="wxSum">Set your town</summary>
+<form class="f" id="wxForm" style="margin-top:6px"><input class="in" id="wxTown" placeholder="Town or city" aria-label="Town or city" required style="flex:2 1 160px"><button class="btn dk">Find</button><button class="btn" type="button" id="wxHere">Use my location</button></form>
+<div id="wxFound"></div>
+</details>
+</div>
+<div id="briefList"></div>
+</div>
+</section>
+
 <section class="glance" aria-label="Today at a glance" id="glance"></section>
 
 <div class="grid">
@@ -287,6 +309,13 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);p
 <p class="sub">Prayer list</p>
 <div id="prayList"></div>
 <form class="f" id="prayForm"><input class="in" id="prText" required placeholder="Add a prayer point" aria-label="Prayer point" style="flex:3 1 180px"><button class="btn dk">Add</button></form>
+</section>
+
+<section class="card" id="wins" aria-labelledby="h-wins">
+<h2 id="h-wins"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.300 5.900.9-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg>Small wins</h2>
+<form class="f" id="winForm"><label style="flex:3 1 200px">What went well?<input class="in" id="winText" required maxlength="300" placeholder="e.g. Finished my marking early"></label><label>Date<input class="in" id="winDate" type="date" required></label><button class="btn dk">Add win</button></form>
+<div class="row" style="border:0;padding:0"><button class="btn sm" id="winPrev" type="button" aria-label="Previous month">‹</button><div style="text-align:center"><b id="winMonth" aria-live="polite"></b><div class="empty" id="winCount"></div></div><button class="btn sm" id="winNext" type="button" aria-label="Next month">›</button></div>
+<div id="winList" style="max-height:440px;overflow-y:auto"></div>
 </section>
 
 <section class="card" id="backup" aria-labelledby="h-backup">
@@ -487,7 +516,54 @@ function renderGlance(){const ev=upcoming(60)[0],dw=new Date().getDay(),s=S(),si
 const tile=(c,a,b,sub)=>h('div',{class:'tile'+(c?' dk':'')},h('small',{text:a}),h('b',{text:b}),h('span',{text:sub}));
 mount('glance',[tile(1,'Next up',ev?ev.title:'Nothing planned',ev?dayLabel(ev.d)+(ev.tm?' · '+ev.tm:''):'Enjoy the space'),tile(0,'Study today',rhythm[dw].split(' · ')[0],phase()[1].split(' · ')[1]),tile(0,'Days since trim',since==null?'Not set':since+' days',since==null?'Add it under 4C hair':s.trimWho?'with '+s.trimWho:fmt(s.trimDate)),tile(0,'Gym this week',`${cnt} of ${goal}`,cnt>=goal?'Goal reached':'Keep going'),now?tile(0,'Reading',now.title,now.total?`Page ${now.page||0} of ${now.total}`:`Page ${now.page||0}`):null])}
 
-function renderAll(){for(const f of [renderTop,renderGlance,renderComing,renderStudy,renderBooks,renderAppts,renderHair,renderKid,renderGifts,renderMoney,renderWish,renderPeople,renderRem,renderGym,renderFood,renderFaith,renderNotes])try{f()}catch(e){console.error(e)}}
+/* small wins */
+let winAt=null;const thisMonth=()=>T().slice(0,7);
+const moveMonth=n=>{const d=pd((winAt||thisMonth())+'-01');d.setMonth(d.getMonth()+n);const k=ymd(d).slice(0,7);winAt=k>=thisMonth()?null:k;renderWins()};
+function renderWins(){const k=winAt||thisMonth(),w=all('win').filter(x=>(x.date||'').startsWith(k)).sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
+$('winMonth').textContent=fmt(k+'-01',{month:'long',year:'numeric'});$('winCount').textContent=w.length===1?'1 small win':w.length+' small wins';$('winNext').disabled=!winAt;$('winNext').style.opacity=winAt?'':'.35';
+mount('winList',w.length?w.map(x=>h('div',{class:'row'},h('span',{class:'l'},x.text,h('span',{class:'meta',text:fmt(x.date)})),xBtn('Remove this win',()=>del(x.id)))):empty(winAt?'No wins saved for this month.':'Nothing yet this month. Little things count.'))}
+$('winPrev').addEventListener('click',()=>moveMonth(-1));$('winNext').addEventListener('click',()=>moveMonth(1));
+$('winForm').addEventListener('submit',e=>{e.preventDefault();const t=$('winText').value.trim(),d=$('winDate').value;if(!t)return;if(d>T())return toast('Pick today or an earlier date.');winAt=d.slice(0,7)===thisMonth()?null:d.slice(0,7);put(nid('win'),{kind:'win',text:t,date:d,at:Date.now()});$('winText').value='';$('winDate').value=T();toast('Win saved. Well done!')});
+
+/* morning brief: weather from Open-Meteo */
+const WX={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>',moon:'<path d="M19 14.500A7.500 7.500 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500z"/>',part:'<path d="M8 4v1.500M3.500 8.500H5M4.800 5.300l1 1M11.500 5.300l-1 1M5.700 10.500a3 3 0 1 1 5-2.800"/><path d="M8 19h9a3.500 3.500 0 0 0 .3-7A5 5 0 0 0 8 12.500 3.300 3.300 0 0 0 8 19z"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 10.600 3.800 3.800 0 0 0 7 18z"/>',fog:'<path d="M7 13h10a3.500 3.500 0 0 0 .3-7A5.500 5.500 0 0 0 6.500 7 3 3 0 0 0 7 13zM4 16.500h16M7 20h10"/>',rain:'<path d="M7 14h10a3.800 3.800 0 0 0 .4-7.500A5.800 5.800 0 0 0 6.200 7.200 3.500 3.500 0 0 0 7 14zM8.500 17l-1 3M12.500 17l-1 3M16.500 17l-1 3"/>',snow:'<path d="M7 14h10a3.800 3.800 0 0 0 .4-7.500A5.800 5.800 0 0 0 6.200 7.200 3.500 3.500 0 0 0 7 14zM8 18v.1M12 17v.1M16 18v.1M10 21v.1M14 21v.1"/>',storm:'<path d="M7 13h10a3.800 3.800 0 0 0 .4-7.500A5.800 5.800 0 0 0 6.200 6.200 3.500 3.500 0 0 0 7 13zM13 14l-3 4h4l-3 4"/>'};
+const wxOf=(c,day=1)=>c===0?[day?'Sunny':'Clear',day?'sun':'moon']:c===1?[day?'Mostly sunny':'Mostly clear',day?'sun':'moon']:c===2?['Partly cloudy','part']:c===3?['Cloudy','cloud']:c<50?['Foggy','fog']:c<60?['Drizzle','rain']:c<70?[c===65?'Heavy rain':'Rain','rain']:c<80?['Snow','snow']:c<83?['Showers','rain']:c<90?['Snow showers','snow']:['Thunderstorms','storm'];
+let wx=null,wxBusy=false,wxErr=false;try{wx=JSON.parse(localStorage.getItem('mays-day-wx'))}catch{}
+const wxKey=p=>p.lat+','+p.lon;
+async function loadWx(){const p=S().place;if(!p||wxBusy||(wx&&wx.key===wxKey(p)&&wx.d.daily.time[0]===T()&&Date.now()-wx.at<18e5))return;wxBusy=true;
+try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,weather_code,is_day&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`);if(!r.ok)throw 0;const d=await r.json();if(!d.current||!d.daily||!d.hourly)throw 0;
+wx={key:wxKey(p),at:Date.now(),d};wxErr=false;try{localStorage.setItem('mays-day-wx',JSON.stringify(wx))}catch{}}catch{wxErr=true}
+wxBusy=false;renderWx();const q=S().place;if(!wxErr&&q&&wxKey(q)!==wxKey(p))loadWx()}
+function renderWx(){const p=S().place;$('wxSum').textContent=p?'Change town':'Set your town';
+if(!p)return mount('wxBox',empty('Add your town below to see the weather here.'));
+const ok=wx&&wx.key===wxKey(p)&&wx.d.daily.time[0]===T();
+if(!ok)return mount('wxBox',empty(wxErr?"The weather isn't loading right now. It will try again shortly.":'Checking the weather in '+p.name+'…'));
+const d=wx.d,c=d.current,[name,ic]=wxOf(c.weather_code,c.is_day),R=Math.round,rain=d.daily.precipitation_probability_max[0],hi=R(d.daily.temperature_2m_max[0]),lo=R(d.daily.temperature_2m_min[0]),feels=R(c.apparent_temperature);
+const tips=[];if(rain>=50)tips.push([71,73,75,77,85,86].some(x=>d.hourly.weather_code.slice(7,21).includes(x))?'snow is possible, so allow extra time':'take an umbrella');if(hi<=7)tips.push('wrap up warm');else if(hi>=24)tips.push('pack water and sun cream');
+const tip=tips.join(' and '),part=(l,i)=>{const[n,k]=wxOf(d.hourly.weather_code[i],i>6&&i<19);const s=icon(WX[k]);s.removeAttribute('aria-hidden');s.setAttribute('role','img');s.setAttribute('aria-label',n);return h('div',{},l,s,h('b',{text:R(d.hourly.temperature_2m[i])+'°'}))};
+mount('wxBox',[h('div',{class:'wxnow'},icon(WX[ic]),h('b',{text:R(c.temperature_2m)+'°'}),h('span',{},h('strong',{text:name}),h('br'),p.name,h('br'),h('span',{class:'empty',text:`Feels like ${feels}°`}))),
+h('p',{class:'empty',text:`High ${hi}°, low ${lo}°`+(rain==null?'':` · ${rain}% chance of rain`)}),
+d.hourly.time.length>=20?h('div',{class:'wxday'},part('Morning',9),part('Afternoon',14),part('Evening',19)):null,
+tip?h('p',{style:'margin:0;font-weight:700;font-size:15px',text:tip[0].toUpperCase()+tip.slice(1)+'.'}):null,
+h('p',{class:'empty',style:'font-size:13px'},`Updated ${new Date(wx.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · `,h('a',{href:'https://open-meteo.com/',target:'_blank',rel:'noopener',text:'Weather by Open-Meteo'}))])}
+function renderBrief(){renderWx();const t=T(),rows=[],add=(a,b,hot)=>rows.push(h('div',{class:'row'},h('span',{class:'tag',text:a}),h('span',{class:'l',text:b}),hot?h('span',{class:'chip hot',text:hot}):null));
+const ev=upcoming(0),now=ev.filter(e=>e.tag!=='Overdue'),late=ev.filter(e=>e.tag==='Overdue');
+now.slice(0,6).forEach(e=>add(e.tm||'Today',e.title));if(now.length>6)add('Also',`${now.length-6} more in Coming up`);if(!now.length)add('Today','Nothing in the diary');
+late.slice(0,3).forEach(e=>add('Reminder',e.title,'Overdue'));if(late.length>3)add('Reminder',`${late.length-3} more overdue`);
+const book=all('appt').filter(a=>!(a.booked&&a.booked>=t)&&(!a.last||days(ymd(addD(pd(a.last),+a.every||28)),t)<=7)).map(a=>a.name);if(book.length)add('To book',book.join(', '));
+const ppl=all('person').filter(x=>!x.done).map(x=>x.name);if(ppl.length)add('Check in',ppl.slice(0,3).join(', ')+(ppl.length>3?` and ${ppl.length-3} more`:''));
+const meal=(S().meals||{})[today().toLocaleDateString('en-GB',{weekday:'long'})];if(meal)add('Meal',meal);
+add('Study',rhythm[today().getDay()]);
+const n=all('win').filter(x=>(x.date||'').startsWith(thisMonth())).length;add('Small wins',n?`${n} so far this month`:'Add your first of the month');
+mount('briefList',rows);if(S().place)loadWx()}
+const setPlace=(name,lat,lon)=>{wxErr=false;setS({place:{name,lat:+(+lat).toFixed(2),lon:+(+lon).toFixed(2)}});$('wxFound').replaceChildren();$('wxTown').value='';$('wxSet').open=false;loadWx()};
+$('wxForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('wxTown').value.trim(),box=$('wxFound');if(!n)return;box.replaceChildren(empty('Looking…'));
+try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&name='+encodeURIComponent(n));if(!r.ok)throw 0;const l=(await r.json()).results||[];
+box.replaceChildren(...(l.length?l.map(x=>h('div',{class:'row'},h('span',{class:'l'},x.name,h('span',{class:'meta',text:[x.admin2,x.admin1,x.country].filter(Boolean).join(', ')})),h('button',{class:'btn sm',type:'button','aria-label':'Use '+x.name,onclick:()=>setPlace(x.name,x.latitude,x.longitude),text:'Use'}))):[empty('No match. Check the spelling or try a nearby town.')]))}catch{box.replaceChildren(empty("Couldn't search just now. Check your connection and try again."))}});
+$('wxHere').addEventListener('click',()=>{const box=$('wxFound');if(!navigator.geolocation)return box.replaceChildren(empty("Your browser can't share a location. Type your town instead."));box.replaceChildren(empty('Finding you…'));
+navigator.geolocation.getCurrentPosition(g=>setPlace('Your area',g.coords.latitude,g.coords.longitude),()=>box.replaceChildren(empty("Couldn't get your location. Type your town instead.")),{timeout:15000,maximumAge:6e5})});
+
+function renderAll(){for(const f of [renderTop,renderBrief,renderGlance,renderComing,renderStudy,renderBooks,renderAppts,renderHair,renderKid,renderGifts,renderMoney,renderWish,renderPeople,renderRem,renderGym,renderFood,renderFaith,renderWins,renderNotes])try{f()}catch(e){console.error(e)}}
 
 /* calendar import */
 function icsDate(v){const m=String(v).match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/);if(!m)return null;let d;if(m[4]&&m[7])d=new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]));else d=new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));return{d,all:!m[4]}}
@@ -508,13 +584,13 @@ put('calendar',{kind:'calendar',events:uniq,at:new Date().toISOString()});toast(
 /* quick add + photo */
 $('qaBtn').addEventListener('click',()=>{const o=$('qa').classList.toggle('on');$('qaBtn').setAttribute('aria-expanded',o);if(o)$('qaText').focus()});
 $('qa').addEventListener('submit',e=>{e.preventDefault();const k=$('qaType').value,t=$('qaText').value.trim(),d=$('qaDate').value||null;if(!t)return;
-const m={rem:{kind:'rem',text:t,due:d,done:false},shop:{kind:'shop',text:t,done:false},person:{kind:'person',name:t,why:'',done:false},kid:{kind:'kid',title:t,date:d||T(),type:'Other'},wish:{kind:'wish',title:t,price:null,link:'',got:false}}[k];
+const m={win:{kind:'win',text:t,date:d&&d<=T()?d:T()},rem:{kind:'rem',text:t,due:d,done:false},shop:{kind:'shop',text:t,done:false},person:{kind:'person',name:t,why:'',done:false},kid:{kind:'kid',title:t,date:d||T(),type:'Other'},wish:{kind:'wish',title:t,price:null,link:'',got:false}}[k];
 put(nid(k),{...m,at:Date.now()});$('qaText').value='';$('qaDate').value='';toast('Added')});
 $('ava').addEventListener('click',()=>{if(!assets)return toast('Photos cannot be saved in this browser.');$('avaFile').click()});
 $('avaFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=await assets.upload(f,480);const old=S().photoId;setS({photo:r.url,photoId:r.id});if(old)assets.delete(old).catch(()=>{})}catch(err){toast(err&&err.message?err.message:"That photo didn't upload.")}});
 
 /* defaults for date fields */
-for(const i of ['wDate','sDate','gyDate'])$(i).value=T();
+for(const i of ['wDate','sDate','gyDate','winDate'])$(i).value=T();
 fillTrim();renderAll();
 
 /* on-device storage (IndexedDB): items, plus an outbox of changes waiting to sync */
@@ -612,6 +688,7 @@ $('syOut').addEventListener('click',async()=>{await syncNow();await sb.auth.sign
 addEventListener('online',()=>syncNow());
 document.addEventListener('visibilitychange',()=>syncNow());
 setInterval(()=>{if(!document.hidden)syncNow()},30000);
+setInterval(()=>{if(!document.hidden)loadWx()},3e5);
 
 /* start */
 (async()=>{renderBackup();
@@ -625,7 +702,7 @@ catch(e){console.error(e);return status("This browser is blocking storage, so ch
 startSync()})();
 
 /* an installed app can stay open overnight: move to the new day when it's reopened */
-let shown=T();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=T();if(n!==shown)for(const i of ['wDate','sDate','gyDate'])if($(i).value===shown)$(i).value=n;shown=n;renderAll()});
+let shown=T();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=T();if(n!==shown)for(const i of ['wDate','sDate','gyDate','winDate'])if($(i).value===shown)$(i).value=n;shown=n;renderAll();loadWx()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
